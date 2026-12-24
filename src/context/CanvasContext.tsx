@@ -7,7 +7,7 @@ import {
   type PropsWithChildren,
 } from 'react'
 
-export const canvasFruits = ['lemon', 'pear', 'apple', 'pomegranate'] as const
+export const canvasFruits = ['lemon', 'apple', 'pear', 'pomegranate'] as const
 
 export type CanvasFruit = (typeof canvasFruits)[number]
 export type FruitDrawings = Record<CanvasFruit, ImageData | null>

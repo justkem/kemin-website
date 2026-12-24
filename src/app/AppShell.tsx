@@ -55,7 +55,7 @@ export default function AppShell() {
     <CanvasProvider>
       <ThemeContext.Provider value={{ theme, setTheme }}>
         <div className="app-shell">
-          <main className="page-content" aria-live="polite">
+          <main className={`page-content${page === 'about' ? ' page-content-about' : ''}`} aria-live="polite">
             {page === 'home' && <PageIntro title="Kemin Li" detail="Personal website" />}
             {page === 'about' && <AboutPage />}
             {page === 'experience' && <PageIntro title="Experience" detail="Projects and experience." />}

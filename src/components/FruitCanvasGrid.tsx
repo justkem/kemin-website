@@ -16,7 +16,6 @@ const fruitInfo: Record<CanvasFruit, { label: string; image: string }> = {
 export default function FruitCanvasGrid() {
   const { drawings, saveDrawing, canUndo, canRedo, undo, redo } = useCanvasContext()
   const [tool, setTool] = useState<Tool>('pen')
-  const [activeFruit, setActiveFruit] = useState<CanvasFruit>('lemon')
 
   return (
     <section className="fruit-drawing" aria-label="Fruit drawing canvases">
@@ -70,9 +69,7 @@ export default function FruitCanvasGrid() {
             key={fruit}
             fruit={fruit}
             tool={tool}
-            selected={activeFruit === fruit}
             imageData={drawings[fruit]}
-            onSelect={() => setActiveFruit(fruit)}
             onSave={(imageData) => saveDrawing(fruit, imageData)}
           />
         ))}
@@ -84,16 +81,12 @@ export default function FruitCanvasGrid() {
 function FruitCanvas({
   fruit,
   tool,
-  selected,
   imageData,
-  onSelect,
   onSave,
 }: {
   fruit: CanvasFruit
   tool: Tool
-  selected: boolean
   imageData: ImageData | null
-  onSelect: () => void
   onSave: (imageData: ImageData) => void
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -124,7 +117,6 @@ function FruitCanvas({
   function startDrawing(event: PointerEvent<HTMLCanvasElement>) {
     if (event.button !== 0 && event.pointerType === 'mouse') return
     event.preventDefault()
-    onSelect()
     event.currentTarget.setPointerCapture(event.pointerId)
     const context = event.currentTarget.getContext('2d')
     if (!context) return
@@ -167,7 +159,7 @@ function FruitCanvas({
   }
 
   return (
-    <div className={`fruit-canvas-card${selected ? ' is-active' : ''}`}>
+    <div className={`fruit-canvas-card fruit-canvas-card-${fruit}`}>
       <div className="fruit-stage" style={maskStyle}>
         <img className="fruit-base" src={image} alt="" draggable="false" />
         <canvas
@@ -181,7 +173,6 @@ function FruitCanvas({
           onPointerCancel={finishDrawing}
         />
       </div>
-      <span className="fruit-label">{label}</span>
     </div>
   )
 }

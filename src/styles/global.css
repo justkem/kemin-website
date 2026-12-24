@@ -48,7 +48,11 @@ a {
 
 .page-content {
   min-height: 100dvh;
-  padding: clamp(28px, 7vw, 104px) clamp(24px, 8vw, 120px) 120px;
+  padding: clamp(28px, 4vw, 56px) clamp(24px, 3.5vw, 56px) 120px;
+}
+
+.page-content-about {
+  padding-bottom: 24px;
 }
 
 .page-intro {
@@ -83,18 +87,23 @@ a {
 
 .about-page {
   display: grid;
-  width: min(100%, 1280px);
-  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
-  gap: clamp(28px, 6vw, 96px);
+  width: 100%;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(22px, 3vw, 48px);
   align-items: start;
   margin-inline: auto;
-  padding-top: clamp(24px, 7vh, 76px);
+  padding-top: 0;
+}
+
+.about-copy {
+  min-width: 0;
 }
 
 .about-page-header {
-  position: sticky;
-  top: 40px;
-  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
 }
 
 .about-page-header h1,
@@ -105,20 +114,65 @@ a {
 }
 
 .about-page-header h1 {
-  font-size: clamp(54px, 7vw, 84px);
+  font-size: clamp(42px, 3.3vw, 50px);
   line-height: 1;
 }
 
+.about-fruit-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(72px, 6.6vw, 100px);
+  height: clamp(72px, 6.6vw, 100px);
+  object-fit: contain;
+}
+
+.about-bio {
+  max-width: 560px;
+  color: var(--text-secondary);
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.72;
+}
+
+.about-bio p {
+  margin: 0 0 16px;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 22px;
+}
+
+.about-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--text-secondary);
+  color: var(--text-primary);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 160ms var(--ease-ios), border-color 160ms var(--ease-ios);
+}
+
+.about-links a:hover {
+  border-color: var(--text-primary);
+  color: var(--text-secondary);
+}
+
 .fruit-drawing {
+  position: relative;
   min-width: 0;
 }
 
 .drawing-heading-row {
   display: flex;
+  height: 100px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 14px;
-  margin-bottom: 14px;
+  margin-bottom: 0;
 }
 
 .drawing-heading-row h2 {
@@ -184,7 +238,12 @@ a {
 .fruit-canvas-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 2.4vw, 28px);
+  grid-template-areas:
+    "lemon apple"
+    "pear pomegranate";
+  align-items: start;
+  column-gap: clamp(4px, 1.5vw, 22px);
+  row-gap: 0;
 }
 
 .fruit-canvas-card {
@@ -192,22 +251,30 @@ a {
   min-width: 0;
   flex-direction: column;
   align-items: center;
-  padding: 9px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-tile);
-  transition:
-    border-color 180ms var(--ease-ios),
-    background-color 180ms var(--ease-ios);
 }
 
-.fruit-canvas-card.is-active {
-  border-color: var(--border-hairline);
-  background: var(--surface-tile);
+.fruit-canvas-card-lemon {
+  grid-area: lemon;
+}
+
+.fruit-canvas-card-apple {
+  grid-area: apple;
+  margin-top: clamp(50px, 5vw, 76px);
+}
+
+.fruit-canvas-card-pear {
+  grid-area: pear;
+  margin-top: clamp(-40px, -2vw, -20px);
+}
+
+.fruit-canvas-card-pomegranate {
+  grid-area: pomegranate;
+  margin-top: clamp(50px, 5vw, 76px);
 }
 
 .fruit-stage {
   position: relative;
-  width: min(100%, 260px);
+  width: min(100%, clamp(235px, 18.5vw, 300px));
   aspect-ratio: 1;
   overflow: hidden;
   mask-repeat: no-repeat;
@@ -236,13 +303,6 @@ a {
 .fruit-ink {
   touch-action: none;
   cursor: crosshair;
-}
-
-.fruit-label {
-  margin-top: 2px;
-  color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 500;
 }
 
 .dock-wrap {
@@ -351,20 +411,52 @@ a {
 }
 
 @media (max-width: 520px) {
+  .page-content-about {
+    padding-bottom: 120px;
+  }
+
   .about-page {
-    display: block;
-    padding-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-top: 0;
   }
 
   .about-page-header {
-    position: static;
-    padding-top: 8px;
-    margin-bottom: 22px;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .about-fruit-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .about-page-header h1 {
+    font-size: 50px;
+  }
+
+  .about-bio {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .about-links {
+    margin-top: 18px;
+    margin-bottom: 4px;
   }
 
   .drawing-heading-row {
-    align-items: flex-start;
-    flex-direction: column;
+    height: auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .drawing-heading-row h2 {
+    flex: 0 0 auto;
+    font-size: 32px;
   }
 
   .drawing-tools {
@@ -373,11 +465,27 @@ a {
 
   .fruit-canvas-grid {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "lemon"
+      "apple"
+      "pear"
+      "pomegranate";
     gap: 14px;
+  }
+
+  .fruit-canvas-card-apple,
+  .fruit-canvas-card-pear,
+  .fruit-canvas-card-pomegranate {
+    margin-top: 0;
   }
 
   .fruit-stage {
     width: min(100%, 330px);
+  }
+
+  .tool-button {
+    width: 34px;
+    height: 36px;
   }
 
   .theme-toggle {
@@ -402,5 +510,25 @@ a {
   .nav-item img {
     width: 31px;
     height: 31px;
+  }
+}
+
+@media (max-width: 360px) {
+  .drawing-heading-row h2 {
+    font-size: 28px;
+  }
+
+  .tool-button {
+    width: 30px;
+    height: 34px;
+  }
+
+  .drawing-tools {
+    gap: 0;
+    padding: 4px;
+  }
+
+  .tool-divider {
+    margin: 0 1px;
   }
 }
