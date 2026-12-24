@@ -3,3 +3,7 @@ Thumbs.db
 .env
 *.log
 node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+coverage/
