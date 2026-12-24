@@ -1,6 +1,8 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import BottomNav from '../components/BottomNav'
+import { CanvasProvider } from '../context/CanvasContext'
 import { ThemeContext, type Theme } from '../context/ThemeContext'
+import AboutPage from '../pages/AboutPage'
 
 type Page = 'home' | 'about' | 'experience'
 
@@ -50,21 +52,23 @@ export default function AppShell() {
   }
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
-      <div className="app-shell">
-        <main className="page-content" aria-live="polite">
-          {page === 'home' && <PageIntro title="Kemin Li" detail="Personal website" />}
-          {page === 'about' && <PageIntro title="About Me" detail="A little more about Kemin." />}
-          {page === 'experience' && <PageIntro title="Experience" detail="Projects and experience." />}
-        </main>
-        <BottomNav
-          activePage={page}
-          onNavigate={navigate}
-          theme={theme}
-          onToggleTheme={() => setTheme((current) => (current === 'light' ? 'dark' : 'light'))}
-        />
-      </div>
-    </ThemeContext.Provider>
+    <CanvasProvider>
+      <ThemeContext.Provider value={{ theme, setTheme }}>
+        <div className="app-shell">
+          <main className="page-content" aria-live="polite">
+            {page === 'home' && <PageIntro title="Kemin Li" detail="Personal website" />}
+            {page === 'about' && <AboutPage />}
+            {page === 'experience' && <PageIntro title="Experience" detail="Projects and experience." />}
+          </main>
+          <BottomNav
+            activePage={page}
+            onNavigate={navigate}
+            theme={theme}
+            onToggleTheme={() => setTheme((current) => (current === 'light' ? 'dark' : 'light'))}
+          />
+        </div>
+      </ThemeContext.Provider>
+    </CanvasProvider>
   )
 }
 
