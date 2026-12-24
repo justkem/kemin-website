@@ -1,14 +1,11 @@
 import type { MouseEvent } from 'react'
-import { House, Moon, Sun } from 'lucide-react'
-import type { Theme } from '../context/ThemeContext'
+import { House } from 'lucide-react'
 
 type Page = 'home' | 'about' | 'experience'
 
 type Props = {
   activePage: Page
   onNavigate: (event: MouseEvent<HTMLAnchorElement>, path: string) => void
-  theme: Theme
-  onToggleTheme: () => void
 }
 
 const resumeUrl = 'https://drive.google.com/file/d/1Ea3SRMtgO_5ykWLQ0RsfomeAKFF0qSxl/view?usp=sharing'
@@ -19,18 +16,9 @@ const destinations = [
   { label: 'Experience', path: '/experience', page: 'experience', icon: '/assets/grapefruit-nav.png' },
 ] as const
 
-export default function BottomNav({ activePage, onNavigate, theme, onToggleTheme }: Props) {
+export default function BottomNav({ activePage, onNavigate }: Props) {
   return (
     <div className="dock-wrap">
-      <button
-        className="theme-toggle glass-surface"
-        type="button"
-        onClick={onToggleTheme}
-        aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-        title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-      >
-        {theme === 'light' ? <Moon size={18} strokeWidth={1.8} /> : <Sun size={18} strokeWidth={1.8} />}
-      </button>
       <nav className="bottom-nav glass-surface" aria-label="Main navigation">
         {destinations.map((destination, index) => (
           <span className="nav-item-wrap" key={destination.page}>

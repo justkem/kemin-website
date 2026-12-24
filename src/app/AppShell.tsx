@@ -1,8 +1,10 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import BottomNav from '../components/BottomNav'
+import TopControls from '../components/TopControls'
 import { CanvasProvider } from '../context/CanvasContext'
 import { ThemeContext, type Theme } from '../context/ThemeContext'
 import AboutPage from '../pages/AboutPage'
+import HomePage from '../pages/HomePage'
 
 type Page = 'home' | 'about' | 'experience'
 
@@ -18,6 +20,7 @@ function pageForPath(pathname: string): Page {
 
 export default function AppShell() {
   const [theme, setTheme] = useState<Theme>('light')
+  const [soundEnabled, setSoundEnabled] = useState(false)
   const [page, setPage] = useState(() => pageForPath(window.location.pathname))
 
   useEffect(() => {
@@ -55,16 +58,24 @@ export default function AppShell() {
     <CanvasProvider>
       <ThemeContext.Provider value={{ theme, setTheme }}>
         <div className="app-shell">
-          <main className={`page-content${page === 'about' ? ' page-content-about' : ''}`} aria-live="polite">
-            {page === 'home' && <PageIntro title="Kemin Li" detail="Personal website" />}
+          <TopControls
+            theme={theme}
+            onToggleTheme={() => setTheme((current) => (current === 'light' ? 'dark' : 'light'))}
+            showSound
+            soundEnabled={soundEnabled}
+            onToggleSound={() => setSoundEnabled((current) => !current)}
+          />
+          <main
+            className={`page-content${page === 'about' ? ' page-content-about' : ''}${page === 'home' ? ' page-content-home' : ''}`}
+            aria-live="polite"
+          >
+            {page === 'home' && <HomePage onNavigate={navigate} />}
             {page === 'about' && <AboutPage />}
             {page === 'experience' && <PageIntro title="Experience" detail="Projects and experience." />}
           </main>
           <BottomNav
             activePage={page}
             onNavigate={navigate}
-            theme={theme}
-            onToggleTheme={() => setTheme((current) => (current === 'light' ? 'dark' : 'light'))}
           />
         </div>
       </ThemeContext.Provider>
