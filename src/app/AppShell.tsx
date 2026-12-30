@@ -1,6 +1,8 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import BottomNav from '../components/BottomNav'
 import TopControls from '../components/TopControls'
+import AudioCdPlayer from '../components/AudioCdPlayer'
+import { AudioProvider, useAudio } from '../context/AudioContext'
 import { CanvasProvider } from '../context/CanvasContext'
 import { ThemeContext, type Theme } from '../context/ThemeContext'
 import AboutPage from '../pages/AboutPage'
@@ -19,8 +21,12 @@ function pageForPath(pathname: string): Page {
 }
 
 export default function AppShell() {
+  return <AudioProvider><AppContent /></AudioProvider>
+}
+
+function AppContent() {
   const [theme, setTheme] = useState<Theme>('light')
-  const [soundEnabled, setSoundEnabled] = useState(false)
+  const audio = useAudio()
   const [page, setPage] = useState(() => pageForPath(window.location.pathname))
 
   useEffect(() => {
@@ -62,9 +68,10 @@ export default function AppShell() {
             theme={theme}
             onToggleTheme={() => setTheme((current) => (current === 'light' ? 'dark' : 'light'))}
             showSound
-            soundEnabled={soundEnabled}
-            onToggleSound={() => setSoundEnabled((current) => !current)}
+            soundEnabled={audio.isPlaying && !audio.isMuted}
+            onToggleSound={audio.toggleMute}
           />
+          <AudioCdPlayer />
           <main
             className={`page-content${page === 'about' ? ' page-content-about' : ''}${page === 'home' ? ' page-content-home' : ''}`}
             aria-live="polite"

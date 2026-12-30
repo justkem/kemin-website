@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react'
+import { MobileCdTile } from '../components/AudioCdPlayer'
 
 type Props = {
   onNavigate: (event: MouseEvent<HTMLAnchorElement>, path: string) => void
@@ -44,10 +45,6 @@ export default function HomePage({ onNavigate }: Props) {
         ))}
       </div>
 
-      <div className="home-cd-placeholder" aria-label="CD player placeholder">
-        <img src="/assets/cd.png" alt="" />
-      </div>
-
       <div className="home-mobile-tiles" aria-label="Explore the website">
         {fruitLinks.map((fruit) => (
           <a
@@ -62,10 +59,7 @@ export default function HomePage({ onNavigate }: Props) {
             <span>{fruit.label}</span>
           </a>
         ))}
-        <div className="home-mobile-tile home-mobile-cd glass-surface" aria-label="CD player placeholder">
-          <img src="/assets/cd.png" alt="" />
-          <span>example song</span>
-        </div>
+        <MobileCdTile />
       </div>
     </section>
   )
