@@ -92,7 +92,8 @@ a {
 }
 
 @media (min-width: 768px) {
-  .home-greeting {
+  .home-greeting,
+  .home-tagline {
     font-size: clamp(24px, 2.6vw, 38px);
   }
 
@@ -113,6 +114,13 @@ a {
   gap: clamp(16px, 3vw, 48px);
   margin-top: auto;
   padding-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .home-fruit-cluster {
+    margin-top: 0;
+    margin-bottom: auto;
+  }
 }
 
 .home-fruit-link {
@@ -146,7 +154,7 @@ a {
 
 .home-fruit-link-1,
 .home-fruit-link-3 {
-  margin-top: clamp(32px, 12dvh, 120px);
+  margin-top: clamp(48px, 18dvh, 180px);
 }
 
 .home-cd-placeholder {
