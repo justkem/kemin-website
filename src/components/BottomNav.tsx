@@ -31,7 +31,7 @@ export default function BottomNav({ activePage, onNavigate }: Props) {
               onClick={(event) => onNavigate(event, destination.path)}
             >
               {destination.icon === 'home' ? (
-                <House size={23} strokeWidth={1.65} aria-hidden="true" />
+                <House size={32} strokeWidth={1.65} aria-hidden="true" />
               ) : (
                 <img src={destination.icon} alt="" />
               )}
@@ -46,7 +46,6 @@ export default function BottomNav({ activePage, onNavigate }: Props) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Resume (opens in a new tab)"
-            title="Resume"
           >
             <img src="/assets/lime-nav.png" alt="" />
             <span className="nav-label">Resume</span>
