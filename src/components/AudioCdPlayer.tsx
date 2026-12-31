@@ -1,4 +1,5 @@
-import { Pause, Play, SkipBack, SkipForward, X } from 'lucide-react'
+import { Pause, Play, SkipBack, SkipForward } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { useAudio } from '../context/AudioContext'
 
 export function MobileCdTile() {
@@ -13,16 +14,32 @@ export function MobileCdTile() {
 
 export default function AudioCdPlayer() {
   const audio = useAudio()
+  const container = useRef<HTMLElement>(null)
+  const { isOpen, setOpen } = audio
+  useEffect(() => {
+    if (!isOpen) return
+    function dismiss(event: PointerEvent) {
+      if (!container.current?.contains(event.target as Node)) setOpen(false)
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [isOpen, setOpen])
   return (
-    <aside className="audio-cd" onMouseEnter={() => audio.setOpen(true)} onMouseLeave={() => audio.setOpen(false)}
+    <aside ref={container} className={`audio-cd glass-surface${audio.isOpen ? ' is-open' : ''}`} onMouseEnter={() => audio.setOpen(true)} onMouseLeave={() => audio.setOpen(false)}
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) audio.setOpen(false) }}>
       <button className="audio-cd-disc" type="button" aria-label={audio.isPlaying ? 'Pause music' : 'Play music'}
         aria-expanded={audio.isOpen} onFocus={() => audio.setOpen(true)} onClick={audio.togglePlay}>
         <img className={audio.isPlaying ? 'cd-spin' : ''} src="/assets/cd.png" alt="" />
       </button>
-      {audio.isOpen && <div className="audio-cd-panel glass-surface">
-        <button className="audio-close" type="button" aria-label="Close player" onClick={() => audio.setOpen(false)}><X size={18} /></button>
-        <small>now playing...</small>
+      <div className="audio-cd-details" inert={!audio.isOpen}>
+      <div className="audio-cd-panel">
         <strong>{audio.currentTrack.title}</strong>
         <span>{audio.currentTrack.artist}</span>
         <div className="audio-actions">
@@ -32,7 +49,8 @@ export default function AudioCdPlayer() {
         </div>
         {audio.error && <p role="status">{audio.error}</p>}
         <a href={`https://www.youtube.com/watch?v=${audio.currentTrack.videoId}`} target="_blank" rel="noopener noreferrer">Open track on YouTube ↗</a>
-      </div>}
+      </div>
+      </div>
     </aside>
   )
 }
