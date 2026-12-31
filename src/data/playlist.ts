@@ -1,28 +1,43 @@
-export type Track = {
-  videoId: string
-  title: string
-  artist: string
-  audioSrc?: string
+export interface PlaylistSeed {
+  id: string
+  query: string
+  fallbackTitle: string
+  fallbackArtist: string
+  itunesTrackId?: number
 }
 
-const videoIds = [
-  'JC7826DhCjY', '_tJM74eZy04', 'hX9S94XsySk', 'T--6HBX2K4g',
-  'BLavT7w4R9I', 'EE8655GDT9k', 't0fn0Q0DB0E', '9YvkFX3AML4',
-  'DloZ1xZHCmo', 'pwDz3kZXV0I', 'Bt_va48LunY', 'ckp53B-DnPk',
-  'dA-9qtVpySU', 'qV91x2YT9zI', 'QhMZe5HGBhc', '0q3K6FPzY18',
-  'KxMO39Fjpgc', 'YXwYJyrKK5A', 'Wxu02vp_Vm0',
+export interface ResolvedTrack {
+  id: string
+  title: string
+  artist: string
+  artworkUrl?: string
+  trackViewUrl?: string
+  previewUrl: string
+}
+
+const entries = [
+  ['Moonlight Ariana Grande', 'Moonlight', 'Ariana Grande'],
+  ['Honeymoon Avenue Ariana Grande', 'Honeymoon Avenue', 'Ariana Grande'],
+  ['Hong Kong The Weeknd', 'Hong Kong', 'The Weeknd'],
+  ['Hype Boy NewJeans', 'Hype Boy', 'NewJeans'],
+  ['Red Flavor Red Velvet', 'Red Flavor', 'Red Velvet'],
+  ['Love Me Back fromis_9', 'Love Me Back', 'fromis_9'],
+  ['C U Girl Steve Lacy', 'C U Girl', 'Steve Lacy'],
+  ['Attracted to You PinkPantheress', 'Attracted to You', 'PinkPantheress'],
+  ['Disillusioned Daniel Caesar', 'Disillusioned', 'Daniel Caesar'],
+  ['危险派对 Yitai Wang', '危险派对', 'Yitai Wang'],
+  ['曖 Shi Shi OZI', '曖', 'Shi Shi & ØZI'],
+  ['Playdate EXO-CBX', 'Playdate', 'EXO-CBX'],
+  ['Love Between Kali Uchis', 'Love Between…', 'Kali Uchis'],
+  ['All I Did Was Dream Of You beabadoobee', 'All I Did Was Dream Of You', 'beabadoobee'],
+  ['Syndrome CIKI', 'Syndrome', 'CIKI'],
+  ['Girl so confusing Charli xcx Lorde', 'Girl, so confusing', 'Charli xcx & Lorde'],
+  ['Restless MELODYDAY', 'Restless', 'MELODYDAY'],
+  ['What You Know Two Door Cinema Club', 'What You Know', 'Two Door Cinema Club'],
+  ['Something Good Can Work Two Door Cinema Club', 'Something Good Can Work', 'Two Door Cinema Club'],
 ]
 
-// Add authorized files in src/assets/audio named after their video IDs.
-const audioFiles = import.meta.glob<string>('/src/assets/audio/*.{mp3,m4a,ogg,wav}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-
-export const playlist: Track[] = videoIds.map((videoId, index) => ({
-  videoId,
-  title: `Track ${index + 1}`,
-  artist: 'Unknown artist',
-  audioSrc: Object.entries(audioFiles).find(([path]) => path.split('/').pop()?.split('.')[0] === videoId)?.[1],
+export const PLAYLIST_SEEDS: PlaylistSeed[] = entries.map(([query, fallbackTitle, fallbackArtist], index) => ({
+  id: `track-${String(index + 1).padStart(2, '0')}`,
+  query, fallbackTitle, fallbackArtist,
 }))

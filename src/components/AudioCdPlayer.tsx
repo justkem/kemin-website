@@ -48,7 +48,12 @@ export default function AudioCdPlayer() {
           <button type="button" aria-label="Next track" onClick={audio.next}><SkipForward size={20} /></button>
         </div>
         {audio.error && <p role="status">{audio.error}</p>}
-        <a href={`https://www.youtube.com/watch?v=${audio.currentTrack.videoId}`} target="_blank" rel="noopener noreferrer">Open track on YouTube ↗</a>
+        {audio.currentTrack.trackViewUrl && (
+          <a className="apple-track-link" href={audio.currentTrack.trackViewUrl} target="_blank" rel="noopener noreferrer">
+            {audio.currentTrack.artworkUrl && <img src={audio.currentTrack.artworkUrl} alt="" />}
+            Open in Apple Music ↗
+          </a>
+        )}
       </div>
       </div>
     </aside>

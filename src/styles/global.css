@@ -249,6 +249,8 @@ a {
 .audio-cd-panel > span { color: var(--text-secondary); }
 .audio-cd-panel p { font-size: 13px; }
 .audio-cd-panel a { font-size: 14px; line-height: 1.2; text-decoration: underline; }
+.apple-track-link { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; }
+.apple-track-link img { width: 18px; height: 18px; border-radius: 3px; }
 .audio-actions { display: flex; gap: 12px; margin: 2px 0; }
 .audio-actions button { cursor: pointer; }
 .cd-spin { animation: cd-spin 8s linear infinite; }
